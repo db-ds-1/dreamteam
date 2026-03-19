@@ -1,0 +1,41 @@
+{{ define "main" }}
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-content">
+        <span class="hero-badge">Transformative Experiences</span>
+        <h1>DreamTeam</h1>
+        <p class="hero-description">Transformative team building experiences for enterprise teams. Build stronger bonds, crush goals, and create a culture people love.</p>
+    </div>
+</section>
+
+<!-- Table of Contents -->
+<section class="toc-section">
+    <div class="container container-narrow">
+        <h2 class="section-title">Table of Contents</h2>
+
+        {{ range $key, $taxonomy := .Site.Taxonomies.categories }}
+        <div class="toc-category">
+            <h3 class="toc-category-title">
+                <a href="{{ $taxonomy.Page.RelPermalink }}">{{ $taxonomy.Page.Title }}</a>
+                <span class="toc-count">{{ $taxonomy.Count }} {{ if gt $taxonomy.Count 1 }}articles{{ else }}article{{ end }}</span>
+            </h3>
+            <ul class="toc-list">
+                {{ range $taxonomy.Pages.ByDate.Reverse }}
+                <li class="toc-item">
+                    <a href="{{ .RelPermalink }}" class="toc-link">
+                        <span class="toc-article-title">{{ .Title }}</span>
+                        <span class="toc-article-meta">
+                            <time>{{ .Date.Format "Jan 2, 2006" }}</time>
+                        </span>
+                    </a>
+                </li>
+                {{ end }}
+            </ul>
+        </div>
+        {{ end }}
+
+    </div>
+</section>
+
+{{ end }}

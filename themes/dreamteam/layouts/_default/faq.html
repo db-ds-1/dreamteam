@@ -1,0 +1,16 @@
+{{ define "main" }}
+
+<header class="list-header">
+    <div class="container">
+        <h1>{{ .Title }}</h1>
+        {{ with .Description }}<p class="list-description">{{ . }}</p>{{ end }}
+    </div>
+</header>
+
+<div class="article-content">
+    <div class="container container-narrow">
+        {{ .Content }}
+    </div>
+</div>
+
+{{ end }}

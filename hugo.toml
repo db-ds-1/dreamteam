@@ -1,0 +1,47 @@
+baseURL = "https://example.com/"
+languageCode = "en"
+title = "DreamTeam"
+theme = "dreamteam"
+
+[taxonomies]
+  category = "categories"
+  tag = "tags"
+
+[[menus.main]]
+  name = "Home"
+  url = "/"
+  weight = 1
+
+[[menus.main]]
+  name = "Team Activities"
+  url = "/categories/team-activities/"
+  weight = 2
+
+[[menus.main]]
+  name = "Leadership"
+  url = "/categories/leadership/"
+  weight = 3
+
+[[menus.main]]
+  name = "Company Culture"
+  url = "/categories/company-culture/"
+  weight = 4
+
+[[menus.main]]
+  name = "FAQ"
+  url = "/faq/"
+  weight = 5
+
+[[menus.main]]
+  name = "Blog"
+  url = "/blog/"
+  weight = 6
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+
+[params]
+  description = "Transformative team building experiences for enterprise teams"
+  themeName = "dreamteam"
